@@ -25,19 +25,14 @@ class SanPhamNN{
             :maSP(msp), tenSP(tsp), khuVuc(kv), namSX(nsx), giaBan(gb), ngayTH(nth)
             {}
         
-        SanPhamNN(const SanPhamNN& sp){
-            maSP = sp.maSP;
-            tenSP = sp.tenSP;
-            khuVuc = sp.khuVuc;
-            namSX = sp.namSX;
-            giaBan = sp.giaBan;
-            ngayTH = sp.ngayTH;
-        }
+        SanPhamNN(const SanPhamNN& sp)
+            :maSP(sp.maSP), tenSP(sp.tenSP), khuVuc(sp.khuVuc), namSX(sp.namSX), giaBan(sp.giaBan), ngayTH(sp.ngayTH)
+        {}
 
         ~SanPhamNN(){}
 };
 
-class CayTrong : public SanPhamNN{
+class CayTrong : virtual public SanPhamNN{
     private:
         int sanLuong;
         float dienTich;
@@ -48,11 +43,9 @@ class CayTrong : public SanPhamNN{
             dienTich = 0.0;
             phiHa = 0.0;
         }
-        CayTrong(const CayTrong& ct):SanPhamNN(ct){
-            sanLuong = ct.sanLuong;
-            dienTich = ct.dienTich;
-            phiHa = ct.phiHa;
-        }
+        CayTrong(const CayTrong& ct):SanPhamNN(ct)
+            :sanLuong(ct.sanLuong), dienTich(ct.dienTich), phiHa(ct.phiHa)
+        {}
         float doanhThu(){
             return sanLuong * giaBan - dienTich * phiHa;
         }
@@ -83,5 +76,50 @@ class CayTrong : public SanPhamNN{
             ese{
                 return false;
             }
+        }
+};
+
+class VatNuoi : virtual public SanPhamNN{
+    private:
+        int soCon;
+        float trongLuong;
+        float phiThucAn;
+    public:
+        VatNuoi(const VatNuoi &vn):SanPhamNN(vn)
+            :soCon(vn.soCon), trongLuong(vn.trongLuong), phiThucAn(vn.phiThucAn)
+        {}
+        VatNuoi()::SanPhamNN(){
+            soCon = 0;
+            trongLuong = 0.0;
+            phiThucAn = 0.0;
+        }
+
+        float doanhThu(){
+            float dt = soCon * trongLuong * giaBan - soCon * phiThucAn;
+            if(soCon > 100){
+                dt = dt + (dt * 2.0 / 100);
+            }
+            return dt;
+        }
+};
+
+class TrangTraiSinhThai : public CayTrong, public VatNuoi{
+    public:
+        TrangTraiSinhThai()::SanPhamNN(),CayTrong(), VatNuoi(){}
+        TrangTraiSinhThai(const TrangTraiSinhThai &ttst)
+            :SanPhamNN(ttst), CayTrong(ttst), VatNuoi(ttst){}
+        float doanhThu(){
+            return (CayTrong::doanhThu() + VatNuoi::doanhThu()) * 80/100 + 5000000;
+        }
+
+        void nhaptt(){
+            SanPhamNN()::nhaptt();
+            CayTrong::nhaptt();
+            VatNuoi::nhaptt();
+        }
+
+        tempalte<class T>
+        nhaptt(T &tt){
+            
         }
 };
