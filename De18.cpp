@@ -119,7 +119,25 @@ class TrangTraiSinhThai : public CayTrong, public VatNuoi{
         }
 
         tempalte<class T>
-        nhaptt(T &tt){
-            
+        void nhaptt(T ds[], int n){
+            for (i = 0;i<n;i++){
+            	cout<<"Nhap doi tuong thu "<<i+1<<": ";
+            	ds[i].nhaptt();
+			}
         }
+        
+        template<class T>
+        void hoanVi(T ds[], T &a, T &b){
+        	T vt = ds[a];
+        	ds[a] = ds[b];
+        	ds[b] = vt;
+		}
+		
+		template<class T>
+		void demPhanTu(T ds[], int n){
+			T dem = 0;
+			for(int i = 0;i<n;i++){
+				dem+=1;
+			}
+		}
 };
